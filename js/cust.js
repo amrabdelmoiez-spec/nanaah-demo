@@ -62,7 +62,7 @@ V.home=()=>{const u=S.user||{};const hr=new Date().getHours();const gr=hr<12?'ص
   <div class="ht-row"><div><span class="gr">${gr} ${u.n&&!u.guest?esc(u.n):''} 🌿</span><h1 class="kt">وش محتاجة النهارده؟</h1></div>
   <button class="ib glass" data-go="notifs">${I('bell')}${nn?`<b class="bdg">${nn}</b>`:''}</button></div>
   <button class="srch glass" data-go="search">${I('search')}<span>ابحثي عن عطر، توب، بخور…</span>${I('filter','mut')}</button>
-  <div class="deliv">${I('pin')}<span>التوصيل إلى <b>${esc((u.addr&&u.addr.z)||'الدوحة')}</b></span><span class="open"><i></i>مفتوح الآن · ${S.settings.hours}</span></div>
+  <div class="deliv">${I('pin')}<span>التوصيل إلى <b>${esc((u.addr&&u.addr.z)||'الدوحة')}</b></span><span class="opn"><i></i>مفتوح الآن · ${S.settings.hours}</span></div>
  </section>
  <div class="stories">${stories.map(([c,t],i)=>`<button class="story rv" data-go="cat" data-p='{"c":"${c}"}'><span class="st-r">${img(catOf(c).img,'50% 50%')}</span><em>${t}</em></button>`).join('')}</div>
  <section class="banners"><div class="bn-track" id="bnt">${S.banners.map((b,i)=>`<div class="bn" data-go="${b.go}" data-p='${JSON.stringify(b.p)}'>${img(b.img,b.pos)}<i class="bn-sh"></i><div class="bn-t"><span class="bn-k">${I('spark')} عرض نعناعة</span><h3 class="kt">${b.t}</h3><p>${b.s}</p><b class="bn-cta">تسوقي الآن ${I('chev')}</b></div></div>`).join('')}</div><div class="bn-dots">${S.banners.map((b,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></section>
