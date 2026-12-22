@@ -132,6 +132,6 @@ function tilt(el){$$('.tilt',el).forEach(c=>{c.addEventListener('pointermove',e=
 function notify(to,title,body,ic){S.notifs.unshift({id:uid('N'),to,title,body,ic:ic||'bell',t:Date.now(),read:false});save();updSwitch()}
 
 /* ---------- mode switch ---------- */
-function setMode(m){if(M.mode===m)return;M.mode=m;$$('#switch button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));updSwitch();const ph=$('#phone');ph.classList.remove('sw');void ph.offsetWidth;ph.classList.add('sw');ph.dataset.mode=m;render('t')}
+function setMode(m){if(M.mode===m)return;M.mode=m;$$('#switch button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));updSwitch();const ph=$('#phone');ph.classList.remove('swa');void ph.offsetWidth;ph.classList.add('swa');ph.dataset.mode=m;render('t')}
 function updSwitch(){const sw=$('#switch');if(!sw)return;const on=$('button.on',sw);const pill=$('.pill',sw);if(on&&pill){pill.style.width=on.offsetWidth+'px';pill.style.transform=`translateX(${on.offsetLeft}px)`}
  const dot=$('.dot',sw);const n=M.mode==='c'?S.notifs.filter(x=>x.to==='a'&&!x.read).length:S.notifs.filter(x=>x.to==='c'&&!x.read).length;if(dot){dot.textContent=n||'';dot.classList.toggle('show',n>0)}}

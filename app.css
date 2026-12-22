@@ -22,7 +22,7 @@ input,select,textarea{font:inherit;color:inherit}
 @keyframes fl{50%{transform:translate(40px,30px) scale(1.12)}}
 #phone{width:390px;height:min(844px,calc(100vh - 40px));border-radius:46px;background:var(--cream);position:relative;overflow:hidden;box-shadow:0 0 0 11px #0a1a12,0 0 0 12px #2a4436,0 40px 90px -20px rgba(0,0,0,.7);isolation:isolate}
 #phone[data-mode=a],#phone[data-mode=a] .view{background:#f3f6f2}
-#phone.sw{animation:swp .55s var(--ease)}@keyframes swp{30%{transform:scale(.965) rotateY(6deg)}}
+#phone.swa{animation:swp .55s var(--ease)}@keyframes swp{30%{transform:scale(.965) rotateY(6deg)}}
 #app{position:absolute;inset:0}
 .view{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--cream);transition:transform .42s var(--ease),opacity .42s var(--ease)}
 .view.in-f{transform:translateX(-30%);opacity:0}.view.in-b{transform:translateX(30%);opacity:0}.view.in-t{opacity:0;transform:scale(.98)}
@@ -60,7 +60,7 @@ input,select,textarea{font:inherit;color:inherit}
 .btn.gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:var(--deep);box-shadow:0 10px 24px -10px rgba(201,162,91,.8)}
 .btn.ghost{background:#fff;border:1.5px solid var(--line);color:var(--forest)}
 .btn.danger{background:#d9493a;color:#fff}.btn.danger-g{background:#fff;color:#c2412f;border:1.5px solid #f3cdc6}
-.btn.big{width:100%;padding:15px;font-size:16px;margin-top:10px}.btn.sm{padding:8px 14px;font-size:13px;border-radius:12px}
+.btn.big{width:100%;min-height:52px;padding:15px;font-size:16px;margin-top:10px}.btn.sm{padding:8px 14px;font-size:13px;border-radius:12px}
 .btn.shine::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shn 3.2s infinite}
 @keyframes shn{0%,60%{left:-60%}100%{left:130%}}
 .rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.35);transform:scale(0);animation:rp .6s ease-out;pointer-events:none}@keyframes rp{to{transform:scale(1);opacity:0}}
