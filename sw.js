@@ -1,5 +1,5 @@
-const C='nanaah-v5';
-const A=['./','index.html','app.css?v=5','js/core.js?v=5','js/data.js?v=5','js/cust.js?v=5','js/admin.js?v=5','js/boot.js?v=5','manifest.json','img/logo_round.png','img/n_white.png'];
+const C='nanaah-v6';
+const A=['./','index.html','app.css?v=6','js/core.js?v=6','js/data.js?v=6','js/cust.js?v=6','js/admin.js?v=6','js/boot.js?v=6','manifest.json','img/logo_round.png','img/n_white.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(A)).catch(()=>{}))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
