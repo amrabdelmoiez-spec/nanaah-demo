@@ -1,4 +1,5 @@
 /* Nanaah demo — store admin app */
+const DL=['ح','ن','ث','ر','خ','ج','س'];
 const PAY={cod:'عند الاستلام',card:'بطاقة',apple:'Apple Pay'};
 function anav(act){const no=S.orders.filter(o=>o.status===0).length;const it=[['aDash','chart','الرئيسية'],['aOrders','bag','الطلبات'],['aBook','cal','الحجوزات'],['aProducts','box','المنتجات'],['aMore','grid','المزيد']];
  return `<nav class="bnav adm">${it.map(([v,ic,t])=>`<button class="navb ${act===v?'on':''}" data-tab="${v}">${I(ic)}<span>${t}</span>${v==='aOrders'&&no?`<b class="bdg">${no}</b>`:''}</button>`).join('')}<i class="nav-ind"></i></nav>`}
@@ -15,7 +16,7 @@ V.aDash=()=>{const today=S.orders.filter(o=>Date.now()-o.t<86400e3&&o.status>=0)
  const low=S.products.filter(p=>p.stock<8);const nn=S.notifs.filter(n=>n.to==='a'&&!n.read).length;
  const top=[...S.products].sort((a,b)=>b.sold-a.sold).slice(0,4);
  const pts=wk.map((v,i)=>[i*(300/6),100-v/mx*85]);const path=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
- const dn=['س','ح','ن','ث','ر','خ','ج'];
+ const dn=[6,5,4,3,2,1,0].map(k=>DL[addD(new Date(),-k).getDay()]);
  return {html:`<div class="scroll"><section class="ad-top"><div class="aur dark"><i></i><i></i><i></i></div>
   <div class="ht-row"><div><span class="gr">${fdate(new Date())}</span><h1 class="kt">لوحة نعناعة</h1></div><button class="ib glass" id="an">${I('bell')}${nn?`<b class="bdg">${nn}</b>`:''}</button></div>
   <div class="kpi-main glass"><span>مبيعات الأسبوع</span><b><em data-count="${wk.reduce((a,b)=>a+b,0)}">0</em> ر.ق</b><i class="up">${I('spark')} +18% عن الأسبوع اللي فات</i>
@@ -44,7 +45,7 @@ V.aOrder=p=>{const o=S.orders.find(x=>x.id===p.id);if(!o)return '';const nx=o.st
  <div class="trk h rv">${OST.map((s,i)=>`<div class="tk ${o.status>=i?'on':''} ${i===o.status?'now':''}"><i>${I(OSTI[i])}</i><b>${s}</b></div>`).join('')}</div>
  <h4 class="kt">المنتجات</h4>${o.items.map(i=>`<div class="li"><div class="li-im">${img(i.img,i.pos)}</div><div><b>${esc(i.name)}</b><span>${i.opt?esc(i.opt)+' · ':''}× ${i.q}</span></div><span class="pr">${qr(i.price*i.q)}</span></div>`).join('')}
  <div class="sum"><div><span>المجموع</span><b>${qrt(o.sub)}</b></div>${o.disc?`<div class="gr"><span>الخصم</span><b>- ${qrt(o.disc)}</b></div>`:''}<div><span>التوصيل</span><b>${o.fee?qrt(o.fee):'مجاناً'}</b></div><div><span>الدفع</span><b>${PAY[o.pay]}${o.pay!=='cod'?' ✓ مدفوع':''}</b></div><div class="tt"><span>الإجمالي</span><b>${qrt(o.total)}</b></div></div>
- ${o.status===1?`<label class="fld lbl"><span>المندوب</span><select id="drv"><option>أحمد · 5501 2233</option><option>يوسف · 3322 8890</option><option>مندوب خارجي</option></select></label>`:''}
+ ${o.status===1?`<label class="fld lbl"><span>المندوب</span><select id="drv"><option>أحمد</option><option>يوسف</option><option>مندوب خارجي</option></select></label>`:''}
  </div><div class="foot-sp lg"></div></div>
  ${nx!=null?`<div class="buybar"><button class="btn pri big shine" id="nx">${I(OSTI[nx])} ${['','ابدأ التجهيز','سلّم للمندوب','تأكيد التوصيل'][nx]}</button>${o.status===0?`<button class="ib dg" id="cx">${I('x')}</button>`:''}</div>`:''}`,
  after(el){const b=$('#nx',el);if(b)b.onclick=async()=>{b.innerHTML='<i class="spin"></i>';await wait(500);o.status=nx;o.log.push({s:nx,t:Date.now()});
@@ -55,7 +56,7 @@ V.aOrder=p=>{const o=S.orders.find(x=>x.id===p.id);if(!o)return '';const nx=o.st
 V.aBook=()=>{const sel=M.tmp.ar||'all';const l=S.bookings.filter(b=>(sel==='all'||b.rid===sel)&&b.st!=='cancel').sort((a,b)=>a.from<b.from?-1:1);
  const t0=new Date();t0.setHours(12,0,0,0);const days=[...Array(14)].map((x,i)=>addD(t0,i-2));
  return {html:`<header class="hd adm-hd"><span class="hd-sp"></span><h2>حجوزات التأجير</h2><span class="hd-sp"></span></header><div class="chips sticky"><button class="chip ${sel==='all'?'on':''}" data-r="all">الكل</button>${S.rentals.map(r=>`<button class="chip ${sel===r.id?'on':''}" data-r="${r.id}">${esc(r.name.replace('تأجير ',''))}</button>`).join('')}</div>
- <div class="scroll"><div class="gantt rv"><div class="g-h">${days.map(d=>`<span class="${dkey(d)===dkey(new Date())?'td':''}">${d.getDate()}<em>${AR_D[d.getDay()].slice(0,2)}</em></span>`).join('')}</div>
+ <div class="scroll"><div class="gantt rv"><div class="g-h">${days.map(d=>`<span class="${dkey(d)===dkey(new Date())?'td':''}">${d.getDate()}<em>${DL[d.getDay()]}</em></span>`).join('')}</div>
  ${S.rentals.filter(r=>sel==='all'||r.id===sel).map(r=>`<div class="g-r"><b>${esc(r.name.replace('تأجير ',''))}</b><div class="g-c">${S.bookings.filter(b=>b.rid===r.id&&b.st!=='cancel'&&b.st!=='returned').map(b=>{const s=Math.round((new Date(b.from)-addD(t0,-2))/864e5);return `<i class="g-b ${b.st}" style="--s:${s};--d:${b.days}" title="${esc(b.cust)}">${esc(b.cust.split(' ')[0])}</i>`}).join('')}</div></div>`).join('')}</div>
  ${l.map(b=>{const r=S.rentals.find(x=>x.id===b.rid);const ret=addD(b.from,b.days);const late=b.st==='out'&&dkey(ret)<dkey(new Date());return `<div class="bkr rv"><div class="li-im">${img(r.img,r.pos)}</div><div class="bk-b"><b>${esc(b.cust)} <span class="mut">${b.id}</span></b><span>${esc(r.name)}</span><span>${fshort(b.from)} ← ${fshort(ret)} · ${b.deliver?'توصيل':'استلام من المحل'}</span></div>
   <div class="bk-a"><span class="stt b-${b.st} ${late?'late':''}">${late?'متأخر':BST[b.st]}</span>${b.st==='confirmed'?`<button class="btn sm pri" data-out="${b.id}">تسليم</button>`:b.st==='out'?`<button class="btn sm gold" data-ret="${b.id}">استلام</button>`:''}</div></div>`}).join('')}
