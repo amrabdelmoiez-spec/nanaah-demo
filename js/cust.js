@@ -104,7 +104,7 @@ V.prod=p=>{const x=S.products.find(y=>y.id===p.id);if(!x)return '';const fav=S.f
   <button class="ib glass abs" data-back>${I('back')}</button><button class="ib glass abs l fav2 ${fav?'on':''}" id="fv">${I('heart')}</button>
   <div class="thumbs">${[x.pos,'30% 30%','70% 70%'].map((q,i)=>`<button class="${i?'':'on'}" data-pos="${q}">${img(x.img,q)}</button>`).join('')}</div></div>
  <div class="pd-c"><div class="pd-top"><span class="pc-c">${esc(catOf(x.cat).n)}</span>${x.stock<8?`<span class="low">${I('info')} باقي ${x.stock} بس</span>`:'<span class="ok">متوفر</span>'}</div>
-  <h1 class="kt">${esc(x.name)}</h1><div class="rat">${stars(x.rating)}<b>${x.rating}</b><span>· ${x.sold}+ اتباع</span></div>
+  <h1 class="kt">${esc(x.name)}</h1><div class="rat">${stars(x.rating)}<b>${x.rating}</b><span>· اتباع منه ${x.sold} قطعة</span></div>
   <div class="pd-pr"><span class="pr big">${qr(x.price)}</span>${x.old?`<s>${nf(x.old)} ر.ق</s><b class="off">وفّري ${off}%</b>`:''}</div>
   <p class="desc">${esc(x.desc)}</p>
   ${x.opts?`<h4 class="kt">${x.opts.n}</h4><div class="chips wrap">${x.opts.v.map(v=>`<button class="chip ${v===sel?'on':''}" data-o="${esc(v)}">${esc(v)}</button>`).join('')}</div>`:''}
@@ -185,7 +185,7 @@ V.checkout=()=>{const c=cartCalc();const u=S.user||{};const a=u.addr||{};
  </div><div class="foot-sp lg"></div></div><div class="buybar"><button class="btn pri big shine" id="place">${I('check')} تأكيد الطلب · <span id="tt2">${qrt(c.total)}</span></button></div>`,
  after(el){bindPay(el);$('#z',el).onchange=e=>{M.tmp.zone=e.target.value;const c2=cartCalc();$('#fee',el).textContent=c2.fee?qrt(c2.fee):'مجاناً';$('#tt',el).textContent=$('#tt2',el).textContent=qrt(c2.total)};
   $$('[data-sl]',el).forEach(b=>b.onclick=()=>{M.tmp.slot=+b.dataset.sl;$$('[data-sl]',el).forEach(z=>z.classList.toggle('on',z===b))});
-  $('#place',el).onclick=async()=>{const b=$('#place',el);b.disabled=true;b.innerHTML='<i class="spin"></i> جاري تأكيد الطلب';
+  $('#place',el).onclick=async()=>{const b=$('#place',el);b.style.pointerEvents='none';b.innerHTML='<i class="spin"></i> جاري تأكيد الطلب';
    if(M.tmp.pay!=='cod'){await wait(500);b.innerHTML=`<i class="spin"></i> ${M.tmp.pay==='apple'?'جاري الدفع بـ Apple Pay':'جاري الدفع بالبطاقة'}`}await wait(1100);
    const c2=cartCalc();const zone=$('#z',el).value;if(S.user){S.user.addr={z:zone,bl:$('#bl',el).value,sr:$('#sr',el).value,nt:$('#nt',el).value}}
    const o={id:'NA-'+(1040+S.orders.length),cust:(S.user&&S.user.n)||'عميلة',ph:(S.user&&S.user.ph)||'',zone,addr:`${zone}، مبنى ${$('#bl',el).value}، شارع ${$('#sr',el).value}`,note:$('#nt',el).value,gift:$('#gf',el).checked,

@@ -76,11 +76,11 @@ function back(){const n=M.nav[M.mode];if(n.length>1){n.pop();render('b')}}
 function tab(v,p={}){const n=M.nav[M.mode];n.length=0;n.push({v,p});render('t')}
 function render(dir){
  const c=cur();const fn=V[c.v];if(!fn)return;
- const app=$('#app');const old=app.firstElementChild;
+ const app=$('#app');const olds=[...app.children];
  const el=document.createElement('div');el.className='view v-'+c.v+' m-'+M.mode;
  const r=fn(c.p)||{};el.innerHTML=typeof r==='string'?r:r.html;
  app.appendChild(el);
- if(old){old.classList.add('out-'+dir);setTimeout(()=>old.remove(),380)}
+ olds.forEach(o=>{o.classList.add('out-'+dir);o.style.pointerEvents='none';setTimeout(()=>o.remove(),380)});
  el.classList.add('in-'+dir);
  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('on')));
  bindCommon(el);
